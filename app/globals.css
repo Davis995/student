@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fix modal z-index issues */
+.mantine-Modal-root {
+  z-index: 9999 !important;
+}
+
+.mantine-Modal-overlay {
+  z-index: 9999 !important;
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.mantine-Modal-content {
+  z-index: 10000 !important;
+}
+
+.mantine-Notifications-root {
+  z-index: 10001 !important;
+}
+
+/* Ensure modals are always visible */
+.mantine-Modal-inner {
+  z-index: 10000 !important;
+}
+
+.mantine-Modal-header {
+  z-index: 10001 !important;
+}
+
+.mantine-Modal-body {
+  z-index: 10001 !important;
+}
+
+/* Force modal visibility only when modal is open */
+.mantine-Modal-root[data-opened="true"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+.mantine-Modal-root[data-opened="false"] {
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* Ensure modal content is properly positioned */
+.mantine-Modal-content {
+  position: relative !important;
+  z-index: 10000 !important;
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-mantine-color-scheme='dark'] .mantine-Modal-content {
+  background: #1a1b1e !important;
+}
+
+/* Ensure all interactive elements are clickable */
+button, a, [role="button"], .cursor-pointer {
+  pointer-events: auto !important;
+  z-index: auto !important;
+}
+
+/* Fix any potential overlay issues */
+.mantine-AppShell-main {
+  pointer-events: auto !important;
+  z-index: 1 !important;
+}
+
+/* Ensure AppShell header doesn't interfere */
+.mantine-AppShell-header {
+  z-index: 100 !important;
+}
+
+.mantine-AppShell-navbar {
+  z-index: 99 !important;
+}
+
+/* Prevent text overflow issues */
+.mantine-Text-root {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.mantine-Title-root {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Ensure responsive containers */
+.mantine-Group-root {
+  min-width: 0;
+}
+
+/* Fix for long text in small containers */
+.break-words {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+:root {
+  --mantine-color-body: #ffffff;
+  --mantine-color-text: #000000;
+}
+
+[data-mantine-color-scheme='dark'] {
+  --mantine-color-body: #1a1b1e;
+  --mantine-color-text: #ffffff;
+}
+
+.dashboard-card {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6;
+}
+
+.stat-card {
+  @apply bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-6 shadow-lg;
+}
